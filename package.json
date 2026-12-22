@@ -1,0 +1,28 @@
+{
+  "name": "borrowed-seconds",
+  "version": "1.0.0",
+  "description": "Borrowed Seconds \u2014 Dodge falling blocks. Shield costs seconds from your timer!",
+  "license": "MIT",
+  "author": "Akay24",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akay24/borrowed-seconds.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:portals": "npm run build && node scripts/build-portals.mjs all",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "phaser": "^3.88.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}
