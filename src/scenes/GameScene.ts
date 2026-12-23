@@ -101,3 +101,4 @@ export class GameScene extends Phaser.Scene {
   }
   private expose(): void { (window as unknown as Record<string, unknown>).__BORROWED_SECONDS__ = { state: this.state, score: this.score }; }
 }
+
