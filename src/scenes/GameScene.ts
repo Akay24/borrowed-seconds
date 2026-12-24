@@ -18,6 +18,7 @@ export class GameScene extends Phaser.Scene {
   private leftDown = false; private rightDown = false;
   constructor() { super(SCENES.GAME); }
   public create(): void {
+    this.cameras.main.setBackgroundColor(PALETTE.bgDeep);
     addAmbientBackdrop(this, PALETTE.accent, 14);
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { if (this.state === 'PLAYING') burstFX(this, p.x, p.y, PALETTE.accent, 12); });
     this.state = 'PLAYING'; this.score = 0; this.timeLeft = 45; this.shield = false; this.shieldTimer = 0;
@@ -28,7 +29,7 @@ export class GameScene extends Phaser.Scene {
     this.timeText = this.add.text(this.scale.width / 2, 22, '45.0s', { fontFamily: GAME_CONSTANTS.MONO_FAMILY, fontSize: '20px', fontStyle: 'bold', color: PALETTE.accentCss }).setOrigin(0.5, 0).setResolution(res).setDepth(5);
     this.add.text(this.scale.width / 2, this.scale.height - 26, 'A/D OR DRAG TO DODGE · SPACE = SHIELD (-5s)', { fontFamily: GAME_CONSTANTS.MONO_FAMILY, fontSize: '11px', color: PALETTE.textMuted }).setOrigin(0.5).setResolution(res).setDepth(5);
     const pBtn = this.add.text(this.scale.width - 22, 22, '⏸', { fontSize: '22px', color: '#f8fafc' }).setOrigin(1, 0).setInteractive({ useHandCursor: true }).setDepth(5);
-    pBtn.on('pointerdown', (p: Phaser.Input.Pointer) => { p.event.stopPropagation(); this.pauseGame(); });
+    pBtn.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => { e.stopPropagation(); this.pauseGame(); });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => { if (this.state === 'PLAYING' && p.isDown) this.playerX = Phaser.Math.Clamp(p.x / this.scale.width, 0.08, 0.92); });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { if (this.state === 'PLAYING' && p.y > this.scale.height * 0.72) this.buyShield(); });
     const onDown = (e: KeyboardEvent) => {
@@ -88,7 +89,7 @@ export class GameScene extends Phaser.Scene {
       if (b.y > height + 40) { this.blocks.splice(i, 1); this.score += 1; }
     }
     const g = this.gfx; g.clear();
-    g.fillStyle(PALETTE.bgDeep, 1).fillRect(0, 0, width, height);
+    
     // Clockwork ring backdrop
     g.lineStyle(2, PALETTE.accent, 0.14).strokeCircle(width / 2, height * 0.48, Math.min(width, height) * 0.34);
     for (const b of this.blocks) {
